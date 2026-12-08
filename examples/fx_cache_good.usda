@@ -1,0 +1,20 @@
+#usda 1.0
+(
+    defaultPrim = "fx"
+)
+
+def Xform "fx" (
+    kind = "group"
+    customData = {
+        string version = "v011"
+        string department = "fx"
+    }
+)
+{
+    def Scope "cache"
+    {
+        def Scope "foliage_droplets"
+        {
+        }
+    }
+}

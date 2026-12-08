@@ -1,0 +1,19 @@
+#usda 1.0
+# Deliberately broken: missing version metadata, a CamelCase prim,
+# no defaultPrim, and a reference to a layer that doesn't exist.
+def Xform "fx" (
+    kind = "group"
+    customData = {
+        string department = "fx"
+    }
+)
+{
+    def Scope "cache"
+    {
+        def Scope "BadName" (
+            prepend references = @./definitely_missing_layer.usd@
+        )
+        {
+        }
+    }
+}

@@ -1,0 +1,28 @@
+# Example studio conventions for FX USD publishing.
+# Validate a layer with:
+#   usd-fx-validate fx_cache.usda --conventions sample_conventions.yaml
+rules:
+  # The publish must contain these scopes.
+  - type: required_prims
+    paths: ["/fx", "/fx/cache"]
+
+  # Prim names are snake_case.
+  - type: naming_convention
+    pattern: "^[a-z][a-z0-9_]*$"
+
+  # The /fx root must record which version was published —
+  # downstream publishing fails without it.
+  - type: required_metadata
+    prim: "/fx"
+    keys: ["version", "department"]
+
+  # The FX root is authored as a model kind for downstream tooling.
+  - type: prim_kind
+    kinds: {"/fx": "group"}
+
+  # The layer must declare where its main content lives.
+  - type: default_prim_set
+
+  # Dangling references are reported but don't block the publish.
+  - type: no_dangling_references
+    severity: warning
